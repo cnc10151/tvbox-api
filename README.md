@@ -2,9 +2,9 @@
 
 点播（CMS）+ 直播 + 多仓聚合，2026-12-27 实测可用。
 
-## 接口地址（国内直连，推荐）
+## 接口地址（影视仓直接填，国内直连）
 
-多仓入口：
+多仓入口（推荐）：
 ```
 https://ghproxy.net/https://raw.githubusercontent.com/cnc10151/tvbox-api/main/index.json
 ```
@@ -22,11 +22,23 @@ https://ghproxy.net/https://raw.githubusercontent.com/cnc10151/tvbox-api/main/co
 
 | 文件 | 内容 |
 | --- | --- |
+| sources.json | 数码宝贝 App 初始源列表（9 条，导入即用） |
 | index.json | 多仓入口，指向 3 条线路（走 ghproxy 镜像） |
 | index-raw.json | 多仓入口，子线路走 GitHub raw 直链 |
 | config/allinone.json | 线路A：5 个点播源 + 2 个直播源 |
 | config/line-b.json | 线路B：2 个点播源 + 1 个直播源（轻量） |
 | config/line-c.json | 线路C：纯直播 |
+
+## sources.json（数码宝贝 App 用）
+
+格式与本 App 的导入/导出格式一致：`{name, url, cat, tags, note, fav}`，`cat` 取值只能是
+`综合 / 影视 / 直播 / 动漫 / 纪录片 / 音乐 / 其他`。
+
+导入方式：App「仓库」页 → 导入 → 粘贴 `sources.json` 全文 → 确认。重复 URL 会自动跳过。
+
+地址：`https://ghproxy.net/https://raw.githubusercontent.com/cnc10151/tvbox-api/main/sources.json`
+
+共 9 条：5 个点播 CMS 源（影视）+ 2 个整仓配置（综合）+ 2 个直播源（直播）。
 
 ## 点播源（type 1，苹果CMS JSON，无需 spider jar）
 
@@ -47,5 +59,5 @@ https://ghproxy.net/https://raw.githubusercontent.com/cnc10151/tvbox-api/main/co
 
 ## 维护
 
-CMS 源会不定期换域名。失效后改 `config/*.json` 里的 `api` 字段即可，无需改结构。
+CMS 源会不定期换域名。失效后改 `config/*.json` 里的 `api` 字段与 `sources.json` 里的 `url` 字段即可，结构不用动。
 直播 txt 若失效，换 `lives.url` 即可。
