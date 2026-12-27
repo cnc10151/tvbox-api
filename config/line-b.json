@@ -1,0 +1,39 @@
+{
+  "name": "豆包接口·精简双源+直播",
+  "author": "cnc10151",
+  "version": "2026.12.27",
+  "spider": "",
+  "sites": [
+    {
+      "key": "360zy",
+      "name": "360资源",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": ""
+    },
+    {
+      "key": "tyys",
+      "name": "天宇资源",
+      "type": 1,
+      "api": "https://tyyszy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "ext": ""
+    }
+  ],
+  "lives": [
+    {
+      "name": "直播·IPV4",
+      "type": 0,
+      "url": "https://live.zbds.top/tv/iptv4.txt",
+      "playerType": 1,
+      "ua": "okhttp/3.15"
+    }
+  ],
+  "parses": [],
+  "flags": ["qq", "iqiyi", "youku", "mgtv", "bilibili"]
+}

@@ -1,2 +1,51 @@
-# tvbox-api
-影视仓/TVBox 接口配置（点播+直播+多仓聚合），自动生成
+# 影视仓 / TVBox 接口
+
+点播（CMS）+ 直播 + 多仓聚合，2026-12-27 实测可用。
+
+## 接口地址（国内直连，推荐）
+
+多仓入口：
+```
+https://ghproxy.net/https://raw.githubusercontent.com/cnc10151/tvbox-api/main/index.json
+```
+
+单线路配置（不想选仓时直接用）：
+```
+https://ghproxy.net/https://raw.githubusercontent.com/cnc10151/tvbox-api/main/config/allinone.json
+```
+
+## 接口地址（GitHub 直连，海外/挂代理用）
+
+多仓入口：`https://raw.githubusercontent.com/cnc10151/tvbox-api/main/index.json`
+
+## 文件说明
+
+| 文件 | 内容 |
+| --- | --- |
+| index.json | 多仓入口，指向 3 条线路（走 ghproxy 镜像） |
+| index-raw.json | 多仓入口，子线路走 GitHub raw 直链 |
+| config/allinone.json | 线路A：5 个点播源 + 2 个直播源 |
+| config/line-b.json | 线路B：2 个点播源 + 1 个直播源（轻量） |
+| config/line-c.json | 线路C：纯直播 |
+
+## 点播源（type 1，苹果CMS JSON，无需 spider jar）
+
+| 站点 | API | 片库量（实测） |
+| --- | --- | --- |
+| 无尽资源 | https://api.wujinapi.me/api.php/provide/vod/ | 128367 |
+| 光束资源 | https://api.guangsuapi.com/api.php/provide/vod/ | 122069 |
+| 360资源 | https://360zy.com/api.php/provide/vod/ | 77998 |
+| 天宇资源 | https://tyyszy.com/api.php/provide/vod/ | 78710 |
+| 百度资源 | https://api.apibdzy.com/api.php/provide/vod/ | 50273 |
+
+## 直播源
+
+| 名称 | 地址 | 格式 |
+| --- | --- | --- |
+| 直播·IPV4 | https://live.zbds.top/tv/iptv4.txt | txt |
+| 直播·M3U | https://live.zbds.top/tv/iptv4.m3u | m3u |
+
+## 维护
+
+CMS 源会不定期换域名。失效后改 `config/*.json` 里的 `api` 字段即可，无需改结构。
+直播 txt 若失效，换 `lives.url` 即可。

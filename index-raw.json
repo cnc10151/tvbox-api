@@ -1,0 +1,19 @@
+{
+  "name": "豆包接口·多仓聚合（GitHub直连版）",
+  "author": "cnc10151",
+  "version": "2026.12.27",
+  "urls": [
+    {
+      "name": "线路A·5源点播+直播（推荐）",
+      "url": "https://raw.githubusercontent.com/cnc10151/tvbox-api/main/config/allinone.json"
+    },
+    {
+      "name": "线路B·精简双源+直播（轻量）",
+      "url": "https://raw.githubusercontent.com/cnc10151/tvbox-api/main/config/line-b.json"
+    },
+    {
+      "name": "线路C·纯直播",
+      "url": "https://raw.githubusercontent.com/cnc10151/tvbox-api/main/config/line-c.json"
+    }
+  ]
+}
